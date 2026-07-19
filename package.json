@@ -1,0 +1,25 @@
+{
+  "name": "bionic-pet-web",
+  "version": "1.0.0",
+  "description": "仿生宠物机器人交互页面网页版，包含前端控制台与后端模拟接口。",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "bionic-pet",
+    "robot",
+    "esp32",
+    "interaction"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

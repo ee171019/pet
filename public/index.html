@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>仿生宠物机器人交互控制台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand">
+            <span class="brand-mark"></span>
+            <span>仿生宠物机器人</span>
+          </div>
+          <div class="status-pill">
+            <span id="onlineDot" class="online-dot"></span>
+            <span id="onlineText">连接中</span>
+          </div>
+        </nav>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">ESP32-S3 · AI 语音 · 情绪动作联动</p>
+            <h1>网页版仿生宠物交互页面</h1>
+            <p class="hero-desc">
+              面向无毛绒玩偶版宠物机器人的网页版交互入口，可通过语音或文字指令触发陪玩、休眠、唤醒、守护等互动反馈。
+            </p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-command="小宠小宠，陪我玩一会">语音唤醒</button>
+              <button class="ghost-btn" data-command="进入浅睡眠">进入休眠</button>
+            </div>
+          </div>
+
+          <div class="pet-stage" aria-label="仿生宠物动画区域">
+            <div class="signal-ring ring-one"></div>
+            <div class="signal-ring ring-two"></div>
+            <div id="robotAvatar" class="robot-avatar">
+              <div class="ear ear-left"></div>
+              <div class="ear ear-right"></div>
+              <div class="face">
+                <div id="leftEye" class="eye"></div>
+                <div id="rightEye" class="eye"></div>
+                <div id="mouth" class="mouth"></div>
+              </div>
+              <div id="tail" class="tail"></div>
+              <div id="limbLeft" class="limb limb-left"></div>
+              <div id="limbRight" class="limb limb-right"></div>
+            </div>
+            <div class="pet-shadow"></div>
+          </div>
+        </section>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel chat-panel solo-chat">
+          <div class="section-title">
+            <p>语音 / 文字</p>
+            <h2>交互指令</h2>
+          </div>
+          <div id="chatLog" class="chat-log">
+            <div class="message bot">你好，我是仿生宠物。可以试试“陪我玩”“进入休眠”“守护模式”。</div>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="commandInput" type="text" placeholder="输入指令，例如：小宠小宠，陪我玩一会" autocomplete="off" />
+            <button type="submit">发送</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
